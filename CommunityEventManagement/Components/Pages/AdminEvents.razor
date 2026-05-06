@@ -1,0 +1,129 @@
+@page "/admin/events"
+@inject IEventService EventService
+
+<PageTitle>Manage Events</PageTitle>
+
+<section class="page-header compact">
+    <p class="eyebrow">Administration</p>
+    <h1>Manage Events</h1>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <div class="alert alert-info">@message</div>
+}
+
+<div class="form-panel">
+    <h2>@(eventModel.Id == 0 ? "Create Event" : "Edit Event")</h2>
+    <EditForm Model="eventModel" OnValidSubmit="SaveAsync">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+        <div class="form-grid">
+            <label>
+                Event name
+                <InputText class="form-control" @bind-Value="eventModel.Name" />
+            </label>
+            <label>
+                Date
+                <InputDate class="form-control" @bind-Value="eventModel.StartsAt" />
+            </label>
+            <label>
+                Category
+                <InputSelect class="form-select" @bind-Value="eventModel.Category">
+                    @foreach (var category in Enum.GetValues<EventCategory>())
+                    {
+                        <option value="@category">@category</option>
+                    }
+                </InputSelect>
+            </label>
+            <label>
+                Capacity
+                <InputNumber class="form-control" @bind-Value="eventModel.Capacity" />
+            </label>
+        </div>
+        <label>
+            Description
+            <InputTextArea class="form-control" @bind-Value="eventModel.Description" />
+        </label>
+        <div class="button-row">
+            <button class="btn btn-primary" type="submit">Save Event</button>
+            <button class="btn btn-secondary" type="button" @onclick="ResetForm">New</button>
+        </div>
+    </EditForm>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Capacity</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in events)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.StartsAt.ToString("dd MMM yyyy")</td>
+                <td>@item.Category</td>
+                <td>@item.Capacity</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary" @onclick="() => Edit(item)">Edit</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<CommunityEvent> events = [];
+    private CommunityEvent eventModel = new();
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        events = await EventService.GetAllAsync();
+    }
+
+    private async Task SaveAsync()
+    {
+        try
+        {
+            await EventService.SaveAsync(eventModel);
+            message = "Event saved.";
+            ResetForm();
+            await LoadAsync();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private void Edit(CommunityEvent item)
+    {
+        eventModel = new CommunityEvent
+        {
+            Id = item.Id,
+            Name = item.Name,
+            StartsAt = item.StartsAt,
+            Description = item.Description,
+            Category = item.Category,
+            Capacity = item.Capacity,
+            CreatedAt = item.CreatedAt
+        };
+    }
+
+    private void ResetForm()
+    {
+        eventModel = new CommunityEvent();
+    }
+}

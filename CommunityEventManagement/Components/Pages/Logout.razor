@@ -1,0 +1,13 @@
+@page "/logout"
+@inject DemoSessionService Session
+@inject NavigationManager Navigation
+
+<PageTitle>Logout</PageTitle>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Session.SignOut();
+        Navigation.NavigateTo("/");
+    }
+}

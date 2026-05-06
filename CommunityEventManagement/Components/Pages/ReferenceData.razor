@@ -1,0 +1,123 @@
+@page "/admin/reference-data"
+@inject IVenueService VenueService
+@inject IActivityService ActivityService
+@inject IParticipantService ParticipantService
+
+<PageTitle>Reference Data</PageTitle>
+
+<section class="page-header compact">
+    <p class="eyebrow">Administration</p>
+    <h1>Reference Data</h1>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <div class="alert alert-info">@message</div>
+}
+
+<div class="management-grid">
+    <section class="form-panel">
+        <h2>Venues</h2>
+        <EditForm Model="venue" OnValidSubmit="SaveVenueAsync">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <InputText class="form-control" @bind-Value="venue.Name" placeholder="Venue name" />
+            <InputText class="form-control" @bind-Value="venue.Address" placeholder="Address" />
+            <InputNumber class="form-control" @bind-Value="venue.Capacity" />
+            <button class="btn btn-primary" type="submit">Save Venue</button>
+        </EditForm>
+        <ul class="compact-list">
+            @foreach (var item in venues)
+            {
+                <li>@item.GetDisplayName()</li>
+            }
+        </ul>
+    </section>
+
+    <section class="form-panel">
+        <h2>Activities</h2>
+        <EditForm Model="activity" OnValidSubmit="SaveActivityAsync">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <InputText class="form-control" @bind-Value="activity.Name" placeholder="Activity name" />
+            <InputTextArea class="form-control" @bind-Value="activity.Description" placeholder="Description" />
+            <InputSelect class="form-select" @bind-Value="activity.Category">
+                @foreach (var category in Enum.GetValues<EventCategory>())
+                {
+                    <option value="@category">@category</option>
+                }
+            </InputSelect>
+            <button class="btn btn-primary" type="submit">Save Activity</button>
+        </EditForm>
+        <ul class="compact-list">
+            @foreach (var item in activities)
+            {
+                <li>@item.Name - @item.Category</li>
+            }
+        </ul>
+    </section>
+
+    <section class="form-panel">
+        <h2>Participants</h2>
+        <EditForm Model="participant" OnValidSubmit="SaveParticipantAsync">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <InputText class="form-control" @bind-Value="participant.Name" placeholder="Participant name" />
+            <InputText class="form-control" @bind-Value="participant.Email" placeholder="Email" />
+            <InputText class="form-control" @bind-Value="participant.PhoneNumber" placeholder="Phone" />
+            <button class="btn btn-primary" type="submit">Save Participant</button>
+        </EditForm>
+        <ul class="compact-list">
+            @foreach (var item in participants)
+            {
+                <li>@item.GetDisplayName()</li>
+            }
+        </ul>
+    </section>
+</div>
+
+@code {
+    private List<Venue> venues = [];
+    private List<ActivityItem> activities = [];
+    private List<Participant> participants = [];
+    private Venue venue = new();
+    private ActivityItem activity = new();
+    private Participant participant = new();
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        venues = await VenueService.GetAllAsync();
+        activities = await ActivityService.GetAllAsync();
+        participants = await ParticipantService.GetAllAsync();
+    }
+
+    private async Task SaveVenueAsync()
+    {
+        await VenueService.SaveAsync(venue);
+        venue = new Venue();
+        message = "Venue saved.";
+        await LoadAsync();
+    }
+
+    private async Task SaveActivityAsync()
+    {
+        await ActivityService.SaveAsync(activity);
+        activity = new ActivityItem();
+        message = "Activity saved.";
+        await LoadAsync();
+    }
+
+    private async Task SaveParticipantAsync()
+    {
+        await ParticipantService.SaveAsync(participant);
+        participant = new Participant();
+        message = "Participant saved.";
+        await LoadAsync();
+    }
+}

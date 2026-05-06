@@ -1,0 +1,170 @@
+@page "/customer/dashboard"
+@inject DemoSessionService Session
+@inject IEventService EventService
+@inject IRegistrationService RegistrationService
+@inject NavigationManager Navigation
+
+<PageTitle>Customer Dashboard</PageTitle>
+
+@if (!Session.IsCustomer || Session.CurrentUser?.ParticipantId is null)
+{
+    <section class="form-panel auth-panel">
+        <h1>Customer Login Required</h1>
+        <p>Please login or create a customer account to access your dashboard.</p>
+        <a class="btn btn-primary" href="login">Login</a>
+        <a class="btn btn-outline-primary" href="signup">Sign Up</a>
+    </section>
+}
+else
+{
+    <section class="page-header compact">
+        <p class="eyebrow">Customer Dashboard</p>
+        <h1>Welcome, @Session.CurrentUser.Name</h1>
+        <p>Browse available events, manage your registrations, and rate events you have joined.</p>
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(message))
+    {
+        <div class="alert alert-info">@message</div>
+    }
+
+    <div class="dashboard-columns">
+        <section>
+            <h2>Available Events</h2>
+            <div class="event-list">
+                @foreach (var item in events)
+                {
+                    <article class="event-card">
+                        <div>
+                            <p class="eyebrow">@item.Category</p>
+                            <h3>@item.Name</h3>
+                            <p>@item.Description</p>
+                            <p class="meta">@item.StartsAt.ToString("dd MMM yyyy")</p>
+                            <p class="meta">Rating: @(item.AverageRating() == 0 ? "No ratings yet" : $"{item.AverageRating():0.0}/5")</p>
+                        </div>
+                        <div class="registration-panel">
+                            <strong>@item.ConfirmedRegistrationCount() / @item.Capacity</strong>
+                            <span>places filled</span>
+                            <button class="btn btn-outline-primary" @onclick="() => RegisterAsync(item.Id)">Register</button>
+                        </div>
+                    </article>
+                }
+            </div>
+        </section>
+
+        <section>
+            <h2>My Registrations</h2>
+            @if (registrations.Count == 0)
+            {
+                <p>No registrations yet.</p>
+            }
+            else
+            {
+                <div class="event-list">
+                    @foreach (var registration in registrations)
+                    {
+                        <article class="form-panel">
+                            <h3>@registration.CommunityEvent?.Name</h3>
+                            <p class="meta">@registration.CommunityEvent?.StartsAt.ToString("dd MMM yyyy")</p>
+                            <p>Status: @registration.Status</p>
+                            <div class="button-row">
+                                @if (registration.Status == RegistrationStatus.Confirmed)
+                                {
+                                    <button class="btn btn-outline-danger" @onclick="() => CancelAsync(registration.Id)">Cancel</button>
+                                }
+                                <button class="btn btn-outline-primary" @onclick="() => PrepareRating(registration.CommunityEventId)">Rate</button>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+
+    @if (ratingEventId is not null)
+    {
+        <section class="form-panel">
+            <h2>Rate Event</h2>
+            <div class="form-grid">
+                <label>
+                    Score
+                    <input class="form-control" type="number" min="1" max="5" @bind="ratingScore" />
+                </label>
+                <label>
+                    Comment
+                    <input class="form-control" @bind="ratingComment" />
+                </label>
+            </div>
+            <div class="button-row">
+                <button class="btn btn-primary" @onclick="SubmitRatingAsync">Submit Rating</button>
+                <button class="btn btn-secondary" @onclick="() => ratingEventId = null">Cancel</button>
+            </div>
+        </section>
+    }
+}
+
+@code {
+    private List<CommunityEvent> events = [];
+    private List<Registration> registrations = [];
+    private string? message;
+    private int? ratingEventId;
+    private int ratingScore = 5;
+    private string ratingComment = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Session.IsCustomer)
+        {
+            await LoadAsync();
+        }
+    }
+
+    private async Task LoadAsync()
+    {
+        events = await EventService.GetUpcomingAsync(new EventFilter());
+        registrations = await RegistrationService.GetRegistrationsForParticipantAsync(Session.CurrentUser!.ParticipantId!.Value);
+    }
+
+    private async Task RegisterAsync(int eventId)
+    {
+        try
+        {
+            await RegistrationService.RegisterAsync(eventId, Session.CurrentUser!.Participant!);
+            message = "Registration confirmed.";
+            await LoadAsync();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private async Task CancelAsync(int registrationId)
+    {
+        await RegistrationService.CancelAsync(registrationId);
+        message = "Registration cancelled.";
+        await LoadAsync();
+    }
+
+    private void PrepareRating(int eventId)
+    {
+        ratingEventId = eventId;
+        ratingScore = 5;
+        ratingComment = string.Empty;
+    }
+
+    private async Task SubmitRatingAsync()
+    {
+        try
+        {
+            await RegistrationService.RateEventAsync(ratingEventId!.Value, Session.CurrentUser!.ParticipantId!.Value, ratingScore, ratingComment);
+            ratingEventId = null;
+            message = "Thank you for rating the event.";
+            await LoadAsync();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+}

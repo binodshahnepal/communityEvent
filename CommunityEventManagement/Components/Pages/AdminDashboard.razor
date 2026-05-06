@@ -1,0 +1,203 @@
+@page "/admin/dashboard"
+@inject DemoSessionService Session
+@inject IEventService EventService
+@inject IVenueService VenueService
+@inject IActivityService ActivityService
+
+<PageTitle>Admin Dashboard</PageTitle>
+
+@if (!Session.IsAdmin)
+{
+    <section class="form-panel auth-panel">
+        <h1>Admin Login Required</h1>
+        <p>Please login with an administrator account.</p>
+        <a class="btn btn-primary" href="login">Admin Login</a>
+    </section>
+}
+else
+{
+    <section class="page-header compact">
+        <p class="eyebrow">Admin Dashboard</p>
+        <h1>Manage Venues, Activities, and Events</h1>
+        <p>Create the data customers see in their event dashboard.</p>
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(message))
+    {
+        <div class="alert alert-info">@message</div>
+    }
+
+    <div class="management-grid">
+        <section class="form-panel">
+            <h2>Create Venue</h2>
+            <EditForm Model="venue" OnValidSubmit="SaveVenueAsync">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                <InputText class="form-control" @bind-Value="venue.Name" placeholder="Venue name" />
+                <InputText class="form-control" @bind-Value="venue.Address" placeholder="Address" />
+                <InputNumber class="form-control" @bind-Value="venue.Capacity" />
+                <button class="btn btn-primary" type="submit">Save Venue</button>
+            </EditForm>
+        </section>
+
+        <section class="form-panel">
+            <h2>Create Activity</h2>
+            <EditForm Model="activity" OnValidSubmit="SaveActivityAsync">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                <InputText class="form-control" @bind-Value="activity.Name" placeholder="Activity name" />
+                <InputTextArea class="form-control" @bind-Value="activity.Description" placeholder="Description" />
+                <InputSelect class="form-select" @bind-Value="activity.Category">
+                    @foreach (var category in Enum.GetValues<EventCategory>())
+                    {
+                        <option value="@category">@category</option>
+                    }
+                </InputSelect>
+                <button class="btn btn-primary" type="submit">Save Activity</button>
+            </EditForm>
+        </section>
+    </div>
+
+    <section class="form-panel">
+        <h2>Create Event</h2>
+        <EditForm Model="eventModel" OnValidSubmit="SaveEventAsync">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <div class="form-grid">
+                <label>
+                    Event name
+                    <InputText class="form-control" @bind-Value="eventModel.Name" />
+                </label>
+                <label>
+                    Date
+                    <InputDate class="form-control" @bind-Value="eventModel.StartsAt" />
+                </label>
+                <label>
+                    Category
+                    <InputSelect class="form-select" @bind-Value="eventModel.Category">
+                        @foreach (var category in Enum.GetValues<EventCategory>())
+                        {
+                            <option value="@category">@category</option>
+                        }
+                    </InputSelect>
+                </label>
+                <label>
+                    Capacity
+                    <InputNumber class="form-control" @bind-Value="eventModel.Capacity" />
+                </label>
+                <label>
+                    Venue
+                    <InputSelect class="form-select" @bind-Value="selectedVenueId">
+                        <option value="0">Select venue</option>
+                        @foreach (var item in venues)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    </InputSelect>
+                </label>
+                <label>
+                    Activity
+                    <InputSelect class="form-select" @bind-Value="selectedActivityId">
+                        <option value="0">Select activity</option>
+                        @foreach (var item in activities)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    </InputSelect>
+                </label>
+            </div>
+            <label>
+                Description
+                <InputTextArea class="form-control" @bind-Value="eventModel.Description" />
+            </label>
+            <button class="btn btn-primary" type="submit">Save Event</button>
+        </EditForm>
+    </section>
+
+    <section class="form-panel">
+        <h2>Current Events</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Activity</th>
+                    <th>Registrations</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in events)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.StartsAt.ToString("dd MMM yyyy")</td>
+                        <td>@string.Join(", ", item.EventVenues.Select(eventVenue => eventVenue.Venue?.Name))</td>
+                        <td>@string.Join(", ", item.EventActivities.Select(eventActivity => eventActivity.ActivityItem?.Name))</td>
+                        <td>@item.ConfirmedRegistrationCount()</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+}
+
+@code {
+    private Venue venue = new();
+    private ActivityItem activity = new();
+    private CommunityEvent eventModel = new();
+    private List<Venue> venues = [];
+    private List<ActivityItem> activities = [];
+    private List<CommunityEvent> events = [];
+    private int selectedVenueId;
+    private int selectedActivityId;
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Session.IsAdmin)
+        {
+            await LoadAsync();
+        }
+    }
+
+    private async Task LoadAsync()
+    {
+        venues = await VenueService.GetAllAsync();
+        activities = await ActivityService.GetAllAsync();
+        events = await EventService.GetAllAsync();
+    }
+
+    private async Task SaveVenueAsync()
+    {
+        await VenueService.SaveAsync(venue);
+        venue = new Venue();
+        message = "Venue saved.";
+        await LoadAsync();
+    }
+
+    private async Task SaveActivityAsync()
+    {
+        await ActivityService.SaveAsync(activity);
+        activity = new ActivityItem();
+        message = "Activity saved.";
+        await LoadAsync();
+    }
+
+    private async Task SaveEventAsync()
+    {
+        try
+        {
+            await EventService.SaveWithDetailsAsync(eventModel, selectedVenueId, selectedActivityId);
+            eventModel = new CommunityEvent();
+            selectedVenueId = 0;
+            selectedActivityId = 0;
+            message = "Event saved with selected venue and activity.";
+            await LoadAsync();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+}

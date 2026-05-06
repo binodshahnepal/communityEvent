@@ -1,0 +1,73 @@
+@page "/"
+@inject IJSRuntime Js
+@implements IAsyncDisposable
+
+<PageTitle>Community Event Hub</PageTitle>
+
+<section class="landing-hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Community Event Management</p>
+        <h1>Discover, join, and shape local events.</h1>
+        <p>
+            A polished Blazor portal where customers sign up, register for events,
+            cancel bookings, and review experiences while admins manage venues,
+            activities, and event schedules.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="signup">Customer Sign Up</a>
+            <a class="btn btn-outline-light btn-lg" href="login">Login</a>
+        </div>
+    </div>
+    <canvas id="landingScene" class="landing-scene" aria-label="Interactive 3D event scene"></canvas>
+</section>
+
+<section class="media-showcase">
+    <img src="media/community-hero.svg" alt="People attending a community event" />
+    <div>
+        <p class="eyebrow">Event preview</p>
+        <h2>Built for demonstrations</h2>
+        <p>
+            The landing page uses imagery, video, and a Three.js-powered canvas so
+            the first screen feels more modern than a plain CRUD application.
+        </p>
+        <video controls muted poster="media/community-hero.svg">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+        </video>
+    </div>
+</section>
+
+<section class="dashboard-grid landing-grid">
+    <a class="dashboard-tile" href="events">
+        <strong>Browse Events</strong>
+        <span>Search and filter upcoming activities by date, venue, and type.</span>
+    </a>
+    <a class="dashboard-tile" href="customer/dashboard">
+        <strong>Customer Dashboard</strong>
+        <span>View registrations, cancel bookings, and rate events.</span>
+    </a>
+    <a class="dashboard-tile" href="admin/dashboard">
+        <strong>Admin Dashboard</strong>
+        <span>Create venues, activities, and events from one place.</span>
+    </a>
+</section>
+
+@code {
+    private IJSObjectReference? module;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await Js.InvokeAsync<IJSObjectReference>("import", "/js/landing3d.js");
+            await module.InvokeVoidAsync("startLandingScene", "landingScene");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (module is not null)
+        {
+            await module.DisposeAsync();
+        }
+    }
+}

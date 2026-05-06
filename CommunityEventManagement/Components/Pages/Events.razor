@@ -1,0 +1,146 @@
+@page "/events"
+@inject IEventService EventService
+@inject IVenueService VenueService
+@inject IRegistrationService RegistrationService
+
+<PageTitle>Upcoming Events</PageTitle>
+
+<section class="page-header compact">
+    <p class="eyebrow">Public view</p>
+    <h1>Upcoming Events</h1>
+</section>
+
+<div class="filter-bar">
+    <InputText class="form-control" @bind-Value="filter.SearchText" placeholder="Search event name or description" />
+    <InputDate class="form-control" @bind-Value="filter.FromDate" />
+    <InputSelect class="form-select" @bind-Value="filter.VenueId">
+        <option value="">All venues</option>
+        @foreach (var venue in venues)
+        {
+            <option value="@venue.Id">@venue.Name</option>
+        }
+    </InputSelect>
+    <InputSelect class="form-select" @bind-Value="filter.Category">
+        <option value="">All activity types</option>
+        @foreach (var category in Enum.GetValues<EventCategory>())
+        {
+            <option value="@category">@category</option>
+        }
+    </InputSelect>
+    <button class="btn btn-primary" @onclick="LoadEventsAsync">Filter</button>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <div class="alert alert-info">@message</div>
+}
+
+@if (events.Count == 0)
+{
+    <p>No upcoming events match the selected filters.</p>
+}
+else
+{
+    <div class="event-list">
+        @foreach (var item in events)
+        {
+            <article class="event-card">
+                <div>
+                    <p class="eyebrow">@item.Category</p>
+                    <h2>@item.Name</h2>
+                    <p>@item.Description</p>
+                    <p class="meta">@item.StartsAt.ToString("dddd, dd MMMM yyyy HH:mm")</p>
+                    <p class="meta">
+                        Venue:
+                        @string.Join(", ", item.EventVenues.Select(eventVenue => eventVenue.Venue?.Name).Where(name => !string.IsNullOrWhiteSpace(name)))
+                    </p>
+                    <p class="meta">
+                        Activities:
+                        @string.Join(", ", item.EventActivities.Select(eventActivity => eventActivity.ActivityItem?.Name).Where(name => !string.IsNullOrWhiteSpace(name)))
+                    </p>
+                </div>
+                <div class="registration-panel">
+                    <strong>@item.ConfirmedRegistrationCount() / @item.Capacity</strong>
+                    <span>confirmed places</span>
+                    <button class="btn btn-outline-primary" @onclick="() => StartRegistration(item.Id)">Register</button>
+                </div>
+            </article>
+        }
+    </div>
+}
+
+@if (selectedEventId is not null)
+{
+    <div class="form-panel">
+        <h2>Register for Event</h2>
+        <EditForm Model="participant" OnValidSubmit="RegisterAsync">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <div class="form-grid">
+                <label>
+                    Name
+                    <InputText class="form-control" @bind-Value="participant.Name" />
+                </label>
+                <label>
+                    Email
+                    <InputText class="form-control" @bind-Value="participant.Email" />
+                </label>
+                <label>
+                    Phone
+                    <InputText class="form-control" @bind-Value="participant.PhoneNumber" />
+                </label>
+            </div>
+            <div class="button-row">
+                <button class="btn btn-primary" type="submit">Confirm Registration</button>
+                <button class="btn btn-secondary" type="button" @onclick="CancelRegistration">Cancel</button>
+            </div>
+        </EditForm>
+    </div>
+}
+
+@code {
+    private readonly EventFilter filter = new();
+    private List<CommunityEvent> events = [];
+    private List<Venue> venues = [];
+    private Participant participant = new();
+    private int? selectedEventId;
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        venues = await VenueService.GetAllAsync();
+        await LoadEventsAsync();
+    }
+
+    private async Task LoadEventsAsync()
+    {
+        events = await EventService.GetUpcomingAsync(filter);
+    }
+
+    private void StartRegistration(int eventId)
+    {
+        selectedEventId = eventId;
+        participant = new Participant();
+        message = null;
+    }
+
+    private void CancelRegistration()
+    {
+        selectedEventId = null;
+    }
+
+    private async Task RegisterAsync()
+    {
+        try
+        {
+            await RegistrationService.RegisterAsync(selectedEventId!.Value, participant);
+            message = "Registration confirmed.";
+            selectedEventId = null;
+            await LoadEventsAsync();
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+}

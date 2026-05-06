@@ -1,0 +1,872 @@
+PAGES 11
+
+--- PAGE 1 ---
+Page 1 of 11 
+CET254 Advanced Programming 
+Assignment 1 
+1. Specification  
+This assignment is weighted at 100% of the overall module and will be marked out of 100.  
+1.1. Learning Outcomes 
+LO1. Propose solutions to programming problems through OO software design 
+modelling, using UML diagrams, notations, and techniques.  
+LO2. Apply advanced OO programming constructs to the development of professional-
+standard software. 
+LO3. Select appropriate software design patterns, data structures and algorithms to 
+provide efficient solutions to complex programming problems. 
+LO4. Apply standard industrial programming techniques and practices to the design, 
+development, and testing of software artefacts within a relevant subject domain. 
+1.2. Deliverables & Deadlines 
+• Word Document with UML Diagram(s) and Test Documentation. 
+Screenshots may be included as evidence. This should be included 
+inside the same zip folder used for the solution, below. 
+Microsoft Word (docx) or PDF format only. 
+As detailed on 
+Canvas 
+• A zipped folder submitted via Canvas and containing: 
+─ The original source code / solution files so it can be opened. 
+‘Zip’ format only, ‘7z’ or ‘Rar’ files will not be accepted. 
+As detailed on 
+Canvas 
+• A link to a demonstration video which is uploaded to Panopto, 
+submitted in a text file inside the zip mentioned above. This should 
+last no more than 10 minutes.  
+As detailed on 
+Canvas 
+ 
+ 
+  
+
+--- PAGE 2 ---
+Page 2 of 11 
+2. Important Information 
+All work is to be completed individually, except where explicitly stated, and you will only be able 
+to receive marks for your own work. You are responsible for the security and integrity of your 
+own files, and you must not permit others access to your assignment work. Plagiarism or 
+paraphrasing without due accreditation will be dealt with severely as set out in the University 
+Infringement of Assessment Regulations and detailed in the Programme Handbook. Where 
+referencing is required, unless otherwise stated, the Harvard referencing system must be used. 
+You are expected to submit work to the file formats requested. Submitting links to files saved 
+elsewhere on the cloud will not be considered and will result in a zero mark – the actual files 
+must be loaded to Canvas and readily available to the assessor (unless otherwise stated). After 
+uploading and submitting your files you must check that you can also retrieve and open them. It 
+is your responsibility to ensure files are not corrupt at the time of submission and reporting any 
+issues immediately to the help desk, copying in your lecturer and to seek alternative 
+arrangements when required.  
+Please be aware of late penalties (1 second late, is late) and that all module assignments need to 
+be submitted for a module to be passed and the credits achieved. 
+3. Scenario 
+You are tasked with developing a web application for a Community Event Management System. 
+The application will allow users to create, manage, and participate in various community events. 
+It will utilise a database to store information about events, participants, venues, and activities. 
+ 
+Database: 
+• Events: Stores information about community events (e.g., event name, date, time, 
+description). 
+• Participants: Stores details about users who can register for events (e.g., name, email, 
+phone number). 
+• Venues: Contains information about locations where events are held (e.g., venue name, 
+address, capacity). 
+• Activities: Lists various activities that can be part of an event (e.g., workshops, talks, games). 
+• Registrations: A junction table that records the many-to-many relationships between 
+Participants and Events, including additional information such as registration date and 
+status. 
+ 
+Many-to-Many Relationships: 
+• Each Event can have multiple Participants. 
+• Each Participant can register for multiple Events. 
+• Each Event can take place at various Venues. 
+• Each Event can include multiple Activities, and each Activity can be part of multiple Events. 
+ 
+
+--- PAGE 3 ---
+Page 3 of 11 
+Functionality:  
+• Administrators can create and manage events, including setting dates, venues, and 
+activities. 
+• Administrators can manage participants, venues, and activities. 
+• Users can register for events and view their registrations. 
+• Users can view a list of all upcoming events and filter them by date, venue, or type of 
+activity. 
+Deliverables: 
+• A functional web application meeting the specified requirements. 
+• A document including UML Designs. 
+• A document including evidence of tests and outcomes. 
+• Screencast (video) demonstration of the working product lasting no more than 10 
+minutes. 
+ 
+Tasks overleaf.  
+
+--- PAGE 4 ---
+Page 4 of 11 
+4. Tasks 
+ 
+1. Prepare UML and Testing Documentation: Create a document that includes UML diagrams 
+for the system architecture. This may be submitted in the same document as the test 
+documentation. 
+ 
+2. Develop the Web Application: Build a fully functional web application for the Community 
+Event Management System, with features for creating, managing, and participating in 
+community events. 
+ 
+3. Test Documentation: Produce evidence of the testing you have conducted. This can be 
+manual tests with a test plan showing outcomes at a basic level, but the use of unit testing 
+and/or end-to-end testing would be preferred. This may be submitted in the same 
+document as the UML diagrams. 
+ 
+4. Demonstration: Produce a video, no longer than 10 minutes, demonstrating the core 
+features and workflows of the web application. This may be uploaded to Panopto AND be 
+linked in a text file in your submission. 
+ 
+ 
+  
+
+--- PAGE 5 ---
+Page 5 of 11 
+5. Guidance 
+ 
+Zipping 
+ 
+Note that only .zip formats will be accepted. 7z and Rar formats will not be accepted. When 
+zipping your solution, please use the following naming convention: 
+“SURNAME_Forename” 
+It should be zipped with the following structure: 
+• SURNAME_Forename 
+o Solution 
+o Documentation 
+o Text File (linking video you upload to Panopto) 
+ 
+Videos 
+ 
+You must upload your videos to Panopto (called reVIEW in Canvas) in the designated 
+“Student Submission Area” folder (available via link below). Or in a location designated by 
+your module leader. 
+ 
+https://sunderland.cloud.panopto.eu/Panopto/Pages/Sessions/List.aspx?folderID=7e7c81fa-
+2765-4e2d-8701-b219015a21ca 
+ 
+You have the option of recording your videos using any tool you like. I use OBS but there is a 
+Panopto application or browser recording option if you prefer.  
+ 
+You MUST name the file on Panopto the following naming convention 
+"bh12ab_Surname_Forename" where bh12ab is replaced with your user ID. 
+ 
+You MUST also copy a link from your video submission and put it in a text file using the same 
+naming convention " bh12ab_Surname_Forename.txt" 
+ 
+Failure to upload the video in the designated place AND to submit a URL link to that video 
+(where required) may result in a mark of zero and may be considered a non-submission.
+
+--- PAGE 6 ---
+Page 6 of 11 
+6. Marking Criteria 
+Section 1st 
+70 – 100% 
+2:1 
+60 – 69% 
+2:2 
+50 – 59% 
+3rd 
+40 – 49% 
+Unclassified 
+0 – 39% 
+Documentation 
+Software Design 
+Modelling: UML 
+Diagram(s) 
+representing the 
+system. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+20% 
+The diagrams are of high 
+quality, demonstrating 
+correct structure and 
+accurately representing 
+various relationships 
+without any errors. It 
+presents a professional 
+and polished appearance, 
+clearly conveying 
+complex concepts with 
+precision. 
+The diagrams are largely 
+correct, featuring good 
+structure with 
+appropriate attributes 
+and operations, and 
+effectively illustrating 
+different relationships. 
+Minor errors may be 
+present, but they do not 
+detract from the overall 
+clarity. The presentation 
+is relatively clear and 
+organised. 
+The diagrams contain 
+some errors or omissions 
+but generally exhibit 
+reasonable structure and 
+varied relationships. 
+While some errors are 
+evident, it is mostly clear 
+what is being conveyed. 
+The presentation may be 
+basic, with adequate but 
+not exceptional clarity. 
+The diagrams identify 
+most classes 
+appropriately but may 
+lack a logical 
+representation of 
+relationships, with some 
+types potentially 
+incorrect. The 
+presentation does not 
+consistently adhere to 
+UML conventions, 
+resulting in a less 
+effective visual 
+representation. 
+Only a few classes are 
+identified appropriately, 
+with minimal attempt to 
+demonstrate 
+relationships. The 
+diagram shows significant 
+inconsistencies and may 
+be incomplete. 
+Presentation does not 
+align with UML 
+standards, resulting in a 
+confusing and unclear 
+representation. 
+
+--- PAGE 7 ---
+Page 7 of 11 
+Section 1st 
+70 – 100% 
+2:1 
+60 – 69% 
+2:2 
+50 – 59% 
+3rd 
+40 – 49% 
+Unclassified 
+0 – 39% 
+Test Documentation:  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+10% 
+Demonstrates an 
+understanding of unit 
+testing through a well-
+chosen testing method. 
+Includes a comprehensive 
+set of test cases that 
+cover all possible 
+scenarios, edge cases, 
+and boundary conditions 
+for the selected 
+method/unit(s). The 
+thoroughness of the 
+testing allows for a 
+complete demonstration 
+of the code's robustness 
+and reliability. 
+Presents a good choice of 
+testing method, 
+accompanied by a 
+comprehensive set of test 
+cases that address a wide 
+range of scenarios.  
+Achieves a satisfactory 
+level of test coverage by 
+addressing both common 
+and edge cases relevant 
+to the chosen method. 
+While the testing is 
+appropriate, there may 
+be some gaps in coverage 
+or less thorough 
+examination of more 
+complex scenarios, but 
+overall it demonstrates a 
+reasonable test strategy. 
+Limited test coverage 
+that primarily addresses 
+only basic and obvious 
+scenarios. There is some 
+evidence of 
+misunderstanding or a 
+lack of depth in the 
+choice of testing method, 
+resulting in inadequate 
+testing of potential edge 
+cases or failure scenarios. 
+Overall, the testing may 
+not effectively 
+demonstrate the 
+reliability of the code. 
+Exhibits very limited test 
+coverage, omitting 
+obvious scenarios and 
+showing a weak choice of 
+testing method. The 
+testing fails to provide 
+meaningful insights into 
+the functionality and 
+reliability of the code, 
+demonstrating a lack of 
+understanding of testing 
+principles. 
+Solution 
+
+--- PAGE 8 ---
+Page 8 of 11 
+Section 1st 
+70 – 100% 
+2:1 
+60 – 69% 
+2:2 
+50 – 59% 
+3rd 
+40 – 49% 
+Unclassified 
+0 – 39% 
+Object-Oriented 
+Implementation: 
+Looking at your use of 
+classes, methods, 
+constructors, 
+properties, 
+modularisation, 
+encapsulation, 
+inheritance, interfaces, 
+polymorphism, 
+overloading, etc. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+20% 
+Demonstrates 
+exceptional use of 
+inheritance, interfaces, 
+and polymorphism, 
+effectively meeting or 
+exceeding the brief's 
+requirements. The class 
+hierarchy is cohesive and 
+well-structured, 
+showcasing advanced 
+concepts like method 
+overloading and 
+composition. 
+Constructors are 
+implemented flawlessly, 
+ensuring proper 
+initialisation and 
+enhancing code clarity, 
+maintainability, and 
+reusability. Overall, the 
+design is polished and 
+adheres to best practices, 
+resulting in a highly 
+effective solution. 
+Exhibits a strong 
+understanding of 
+inheritance and 
+interfaces, creating a 
+clear and organised class 
+hierarchy. Polymorphism 
+is effectively applied, and 
+the design demonstrates 
+a solid grasp of 
+encapsulation and 
+abstraction. Constructors 
+are implemented 
+reasonably, ensuring 
+proper initialisation of 
+instance variables and 
+demonstrating 
+understanding of 
+parameterised and 
+default constructors. The 
+solution is clear and 
+functional, with only 
+minor errors. 
+Demonstrates a 
+satisfactory 
+understanding of 
+inheritance and basic use 
+of polymorphism, with 
+some effective 
+organisation of classes. 
+There may be errors or 
+omissions in the 
+implementation of 
+constructors, leading to 
+inadequate initialisation 
+in some cases. The design 
+shows reasonable 
+structure, but some 
+elements may lack depth 
+or clarity, impacting 
+overall effectiveness. 
+Shows a basic 
+understanding of 
+inheritance with limited 
+application, resulting in a 
+class hierarchy that lacks 
+clarity. There are 
+attempts to use 
+constructors, but issues 
+are evident, such as 
+improper initialisation of 
+instance variables. 
+Polymorphism may be 
+present but is poorly 
+executed, leading to 
+design flaws that hinder 
+functionality. The overall 
+presentation is lacking 
+and does not adhere to 
+best practices. 
+Exhibits very limited 
+understanding of 
+inheritance, constructors, 
+and polymorphism. The 
+class structure is unclear, 
+with minimal or no 
+effective use of 
+interfaces. There is little 
+evidence of proper 
+constructor 
+implementation, 
+resulting in significant 
+initialisation errors. 
+Overall, the design is 
+incomplete or 
+dysfunctional, failing to 
+meet the requirements of 
+the brief. 
+
+--- PAGE 9 ---
+Page 9 of 11 
+Section 1st 
+70 – 100% 
+2:1 
+60 – 69% 
+2:2 
+50 – 59% 
+3rd 
+40 – 49% 
+Unclassified 
+0 – 39% 
+Data Structures, 
+Algorithms & Design 
+Patterns: How well 
+have data structures 
+been used, are 
+algorithms efficient 
+and/or complex and 
+how design patterns 
+been effectively 
+deployed. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+20% 
+Demonstrates 
+exceptional 
+understanding and 
+implementation of 
+appropriate data 
+structures and algorithms 
+that significantly enhance 
+performance and 
+efficiency. Design 
+patterns are expertly 
+applied, promoting 
+maintainability and 
+scalability. The solution is 
+well-structured, with 
+optimal data flow and 
+processing logic, leading 
+to a robust and efficient 
+application. Edge cases 
+are handled effectively, 
+and the overall 
+architecture reflects best 
+practices in software 
+design. 
+Exhibits a strong 
+understanding of data 
+structures and 
+algorithms, with effective 
+implementations that 
+contribute to application 
+performance. Relevant 
+design patterns are 
+utilised appropriately, 
+resulting in a clear and 
+maintainable codebase. 
+While there may be 
+minor areas for 
+improvement in handling 
+edge cases or optimising 
+certain algorithms, the 
+overall solution is solid 
+and functional. 
+Demonstrates a 
+satisfactory 
+understanding of data 
+structures and 
+algorithms, with some 
+effective 
+implementations, though 
+there may be missed 
+opportunities for 
+optimisation. Basic design 
+patterns are applied, but 
+their effectiveness may 
+be limited. The solution 
+functions adequately but 
+may lack clarity or 
+robustness in certain 
+areas, and edge cases 
+might not be fully 
+addressed. 
+Shows a basic 
+understanding of data 
+structures and 
+algorithms, but 
+implementations are 
+often inefficient or poorly 
+chosen for the given 
+problem. Design patterns 
+may be underutilised or 
+incorrectly applied, 
+leading to a less 
+maintainable and 
+scalable solution. The 
+application may function 
+but lacks robustness and 
+optimal performance, 
+with significant gaps in 
+handling edge cases. 
+Exhibits very limited 
+understanding of data 
+structures and 
+algorithms, resulting in 
+ineffective or non-
+functional 
+implementations. Design 
+patterns are largely 
+absent or misapplied, 
+leading to a disorganised 
+and unmaintainable 
+codebase. The solution 
+fails to address 
+fundamental 
+requirements, with little 
+to no consideration for 
+performance, efficiency, 
+or robustness. 
+
+--- PAGE 10 ---
+Page 10 of 11 
+Section 1st 
+70 – 100% 
+2:1 
+60 – 69% 
+2:2 
+50 – 59% 
+3rd 
+40 – 49% 
+Unclassified 
+0 – 39% 
+Validation & Exception 
+Handling:  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+10% 
+Implements 
+comprehensive validation 
+and advanced exception 
+handling that anticipates 
+and effectively manages 
+a wide range of potential 
+error scenarios. Custom 
+exceptions are used 
+thoughtfully, enhancing 
+the clarity and 
+maintainability of the 
+code. The solution 
+demonstrates a proactive 
+approach to error 
+management, 
+significantly increasing 
+the application's 
+robustness and user 
+experience. 
+Effectively implements 
+validation and robust 
+exception handling, 
+addressing common error 
+scenarios and enhancing 
+application stability. 
+Custom exceptions are 
+included, showing a good 
+understanding of their 
+purpose and utility. The 
+overall error 
+management is well-
+structured, contributing 
+positively to the 
+application's reliability. 
+Demonstrates 
+satisfactory validation 
+and basic exception 
+handling. While there is 
+some recognition of 
+potential errors, the 
+handling may not cover 
+all reasonable scenarios. 
+Custom exceptions are 
+attempted but may not 
+be fully developed or 
+integrated. The solution 
+is functional, but 
+improvements in error 
+management could 
+enhance robustness. 
+Implements basic 
+validation and 
+rudimentary exception 
+handling with limited 
+coverage of potential 
+errors. There may be 
+significant gaps in the 
+validation process, and 
+any attempts at custom 
+exceptions lack clarity or 
+purpose. The solution 
+shows some 
+understanding of error 
+management, but overall 
+robustness is insufficient. 
+Exhibits very limited or 
+no validation and 
+exception handling. 
+There is little to no 
+awareness of potential 
+error scenarios, leading 
+to a fragile application 
+that is prone to failure. 
+Custom exceptions are 
+absent, and the overall 
+approach to error 
+management is 
+ineffective, resulting in a 
+lack of robustness in the 
+solution. 
+
+--- PAGE 11 ---
+Page 11 of 11 
+Section 1st 
+70 – 100% 
+2:1 
+60 – 69% 
+2:2 
+50 – 59% 
+3rd 
+40 – 49% 
+Unclassified 
+0 – 39% 
+Scope & Functionality: 
+Meeting the needs of 
+the brief. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+10% 
+The solution fully 
+addresses all aspects of 
+the brief with excellence. 
+Every specified feature is 
+implemented effectively, 
+exceeding expectations. 
+The code demonstrates a 
+thorough understanding 
+of the requirements, 
+incorporating advanced 
+features and 
+optimisations. The 
+product is polished and 
+functions well, delivering 
+an outstanding user 
+experience. 
+The solution meets most 
+requirements outlined in 
+the brief. Key features 
+are implemented 
+effectively, with minor 
+omissions that do not 
+significantly detract from 
+overall functionality. The 
+code demonstrates a 
+solid understanding of 
+the brief, and the final 
+product is reliable, 
+providing a good user 
+experience. 
+The solution meets the 
+basic requirements of the 
+brief but lacks depth in 
+certain areas. Some key 
+features may be 
+underdeveloped or 
+implemented with errors. 
+While the code functions, 
+it may not fully align with 
+all specifications, leading 
+to a product that meets 
+minimal expectations but 
+lacks robustness or 
+polish. 
+The solution partially 
+addresses the 
+requirements of the brief, 
+missing several key 
+features or important 
+details. The 
+implementation shows 
+limited understanding of 
+the brief, resulting in 
+functionality that is 
+inconsistent or 
+unreliable. The final 
+product may provide 
+some basic utility but fails 
+to deliver a satisfactory 
+user experience. 
+The solution does not 
+meet the requirements of 
+the brief. Most key 
+features are missing, and 
+the implementation lacks 
+coherence and 
+functionality. There is 
+little evidence of 
+understanding of the 
+brief, resulting in a 
+product that is non-
+functional or unusable. 
+Overall, the solution does 
+not meet expectations in 
+any meaningful way. 
+Demonstration 
+Demonstration: The 
+demonstration should 
+aim to show the 
+solution and point 
+where you have 
+included key aspects 
+that are assessed, such 
+as where you have 
+used Interfaces or 
+where you 
+implemented 
+polymorphism. 
+10% 
+A well-articulated 
+demonstration of the 
+solution(s) leaving no 
+burning questions and 
+covering all outcomes 
+listed. Time is used well. 
+A well-articulated 
+demonstration of the 
+solution(s), with only a 
+few ambiguities or slight 
+lack of depth in places. 
+Time is used reasonably 
+well. 
+The demonstration 
+covers the solution(s) 
+with reasonable time 
+allocated to each but may 
+be lacking in some depth 
+or may not be very 
+concise. 
+The demonstration 
+covers most of the 
+solution(s) but is lacking 
+in its discussion of how 
+the outcomes are met by 
+being vague or limited in 
+breadth or depth. 
+The demonstration may 
+not cover all of the 
+solution(s) sufficiently 
+well, perhaps giving more 
+of a general overview and 
+missing the opportunity 
+to discuss how the 
+outcomes are met. 
+ 

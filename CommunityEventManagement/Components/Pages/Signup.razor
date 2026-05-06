@@ -1,0 +1,68 @@
+@page "/signup"
+@inject IUserService UserService
+@inject DemoSessionService Session
+@inject NavigationManager Navigation
+
+<PageTitle>Customer Sign Up</PageTitle>
+
+<section class="auth-shell">
+    <div class="form-panel auth-panel">
+        <p class="eyebrow">Customer account</p>
+        <h1>Create Account</h1>
+        <EditForm Model="model" OnValidSubmit="SignUpAsync">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <label>
+                Full name
+                <InputText class="form-control" @bind-Value="model.Name" />
+            </label>
+            <label>
+                Email
+                <InputText class="form-control" @bind-Value="model.Email" />
+            </label>
+            <label>
+                Phone
+                <InputText class="form-control" @bind-Value="model.PhoneNumber" />
+            </label>
+            <label>
+                Password
+                <InputText type="password" class="form-control" @bind-Value="model.Password" />
+            </label>
+            <button class="btn btn-primary w-100" type="submit">Create Customer Account</button>
+        </EditForm>
+        @if (!string.IsNullOrWhiteSpace(message))
+        {
+            <div class="alert alert-info mt-3">@message</div>
+        }
+    </div>
+</section>
+
+@code {
+    private SignupModel model = new();
+    private string? message;
+
+    private async Task SignUpAsync()
+    {
+        try
+        {
+            var user = await UserService.SignUpCustomerAsync(model.Name, model.Email, model.PhoneNumber, model.Password);
+            Session.SignIn(user);
+            Navigation.NavigateTo("/customer/dashboard");
+        }
+        catch (Exception exception)
+        {
+            message = exception.Message;
+        }
+    }
+
+    private sealed class SignupModel
+    {
+        public string Name { get; set; } = string.Empty;
+
+        public string Email { get; set; } = string.Empty;
+
+        public string PhoneNumber { get; set; } = string.Empty;
+
+        public string Password { get; set; } = string.Empty;
+    }
+}

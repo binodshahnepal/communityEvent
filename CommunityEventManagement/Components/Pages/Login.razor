@@ -1,0 +1,59 @@
+@page "/login"
+@inject IUserService UserService
+@inject DemoSessionService Session
+@inject NavigationManager Navigation
+
+<PageTitle>Login</PageTitle>
+
+<section class="auth-shell">
+    <div class="form-panel auth-panel">
+        <p class="eyebrow">Secure area</p>
+        <h1>Login</h1>
+        <EditForm Model="model" OnValidSubmit="LoginAsync">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <label>
+                Email
+                <InputText class="form-control" @bind-Value="model.Email" />
+            </label>
+            <label>
+                Password
+                <InputText type="password" class="form-control" @bind-Value="model.Password" />
+            </label>
+            <button class="btn btn-primary w-100" type="submit">Login</button>
+        </EditForm>
+        @if (!string.IsNullOrWhiteSpace(message))
+        {
+            <div class="alert alert-info mt-3">@message</div>
+        }
+        <p class="demo-credentials">
+            Admin: admin@community.test / Password123!<br />
+            Customer: asha.rai@example.com / Password123!
+        </p>
+    </div>
+</section>
+
+@code {
+    private LoginModel model = new();
+    private string? message;
+
+    private async Task LoginAsync()
+    {
+        var user = await UserService.LoginAsync(model.Email, model.Password);
+        if (user is null)
+        {
+            message = "Invalid email or password.";
+            return;
+        }
+
+        Session.SignIn(user);
+        Navigation.NavigateTo(user.Role == UserRole.Admin ? "/admin/dashboard" : "/customer/dashboard");
+    }
+
+    private sealed class LoginModel
+    {
+        public string Email { get; set; } = string.Empty;
+
+        public string Password { get; set; } = string.Empty;
+    }
+}
